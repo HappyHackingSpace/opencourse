@@ -24,7 +24,7 @@ ENV NEXT_DEPLOYMENT_ID=${NEXT_DEPLOYMENT_ID}
 # directory here. Only the build output is copied into the runner, never this database.
 RUN mkdir -p data && pnpm build
 
-FROM litestream/litestream:0.5.20 AS litestream
+FROM litestream/litestream:0.5.21 AS litestream
 
 FROM node:26-slim AS runner
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
