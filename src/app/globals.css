@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-display-face), var(--font-body), sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), sans-serif;
+  --color-vine: var(--vine);
+  --color-vine-ink: var(--vine-ink);
+  --color-vine-wash: var(--vine-wash);
+  --color-grape: var(--grape);
+  --color-grape-wash: var(--grape-wash);
+  --color-sun: var(--sun);
+  --color-sun-wash: var(--sun-wash);
+  --color-basalt: var(--basalt);
+  --color-limestone: var(--limestone);
+  --color-status-open: var(--status-open);
+  --color-status-open-wash: var(--status-open-wash);
+  --color-status-wait: var(--status-wait);
+  --color-status-wait-wash: var(--status-wait-wash);
+  --color-status-closed: var(--status-closed);
+  --color-status-closed-wash: var(--status-closed-wash);
+  --color-status-soon: var(--status-soon);
+  --color-status-soon-wash: var(--status-soon-wash);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Default palette: basalt (Diyarbakır city walls), vine green (vineyards), grape, limestone.
+ * Replace these when the main site's brand colours are confirmed; every component reads from them.
+ */
+:root {
+  --basalt: #1d2629;
+  --basalt-2: #2b3639;
+  --vine: #2f6b3a;
+  --vine-ink: #1f4d28;
+  --vine-wash: #e6f0e4;
+  --grape: #5a2d5f;
+  --grape-wash: #f1e8f1;
+  --sun: #b7791f;
+  --sun-wash: #fbf0d9;
+  --limestone: #f4f6f4;
+
+  --background: #fbfcfb;
+  --foreground: var(--basalt);
+  --card: #ffffff;
+  --card-foreground: var(--basalt);
+  --popover: #ffffff;
+  --popover-foreground: var(--basalt);
+  --primary: var(--vine);
+  --primary-foreground: #ffffff;
+  --secondary: #eef2ef;
+  --secondary-foreground: var(--basalt);
+  --muted: #eef2ef;
+  --muted-foreground: #56625f;
+  --accent: var(--vine-wash);
+  --accent-foreground: var(--vine-ink);
+  --destructive: #b42318;
+  --border: #dbe2de;
+  --input: #c9d3ce;
+  --ring: var(--vine);
+  --chart-1: #2f6b3a;
+  --chart-2: #5a2d5f;
+  --chart-3: #b7791f;
+  --chart-4: #3b6e8f;
+  --chart-5: #9aa6a2;
+  --radius: 0.875rem;
+  --sidebar: #f4f6f4;
+  --sidebar-foreground: var(--basalt);
+  --sidebar-primary: var(--vine);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e3e9e5;
+  --sidebar-accent-foreground: var(--basalt);
+  --sidebar-border: #dbe2de;
+  --sidebar-ring: var(--vine);
+
+  --status-open: #1f7a35;
+  --status-open-wash: #e3f3e6;
+  --status-wait: #8a5a00;
+  --status-wait-wash: #fdf1d6;
+  --status-closed: #5b6663;
+  --status-closed-wash: #eceff0;
+  --status-soon: #2f5d7c;
+  --status-soon-wash: #e3eef5;
+}
+
+/* Accessibility menu: high contrast */
+html.a11y-contrast {
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --muted: #ffffff;
+  --muted-foreground: #000000;
+  --border: #000000;
+  --input: #000000;
+  --primary: #0b3d16;
+  --accent: #ffff00;
+  --accent-foreground: #000000;
+  --status-open: #003d10;
+  --status-wait: #4a2f00;
+  --status-closed: #000000;
+  --status-soon: #002a4a;
+}
+html.a11y-contrast a:not([data-slot="button"]) {
+  text-decoration: underline;
+}
+html.a11y-contrast *:focus-visible {
+  outline: 3px solid #000 !important;
+  outline-offset: 2px;
+}
+/* Accessibility menu: text size steps */
+html[data-text="lg"] {
+  font-size: 112.5%;
+}
+html[data-text="xl"] {
+  font-size: 125%;
+}
+/* Accessibility menu: simple view hides decoration and motion */
+html.a11y-simple .decor {
+  display: none !important;
+}
+html.a11y-simple *,
+html.a11y-simple *::before,
+html.a11y-simple *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html.a11y-simple body {
+  letter-spacing: 0.01em;
+  word-spacing: 0.08em;
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Soft elevation used across the public site instead of hard borders. */
+.shadow-soft {
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 10px 30px -16px rgb(16 24 40 / 0.18);
+}
+.lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.lift:hover,
+.lift:focus-within {
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift:hover,
+  .lift:focus-within {
+    transform: none;
+  }
+}
+.lift:hover,
+.lift:focus-within {
+  box-shadow: 0 2px 4px rgb(16 24 40 / 0.05), 0 18px 40px -18px rgb(16 24 40 / 0.28);
+}
+/* Hero: basalt night with vine and grape light, a faint dot grid for depth. */
+.hero-glow {
+  background-color: var(--basalt);
+  background-image:
+    radial-gradient(55% 70% at 88% 0%, rgb(47 107 58 / 0.6), transparent 65%),
+    radial-gradient(45% 60% at 0% 100%, rgb(90 45 95 / 0.55), transparent 65%),
+    radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: auto, auto, 22px 22px;
+}
+html.a11y-contrast .hero-glow {
+  background-image: none;
+}
+
+/* Basalt wall texture: staggered ashlar courses, used once on the home hero band. */
+.basalt-wall {
+  background-color: var(--basalt);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='72' viewBox='0 0 120 72'%3E%3Cg fill='none' stroke='%23293438' stroke-width='2'%3E%3Cpath d='M0 1H120M0 37H120'/%3E%3Cpath d='M1 1V37M61 37V72'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.012'%3E%3Crect x='2' y='2' width='118' height='34'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 72px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

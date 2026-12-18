@@ -1,0 +1,9 @@
+node_modules
+.next
+data
+.git
+*.docx
+*.xlsx
+.env*
+!.env.example
+*.mp4
