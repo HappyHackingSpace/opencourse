@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useI18n } from "@/i18n/client";
 import type { Settings } from "@/lib/site";
+import { HhsMark } from "./hhs-mark";
 
 export function SiteFooter({ settings }: { settings: Settings }) {
   const { locale, t } = useI18n();
@@ -45,25 +46,20 @@ export function SiteFooter({ settings }: { settings: Settings }) {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4 text-xs text-white/60">
           <p>© {new Date().getFullYear()} {t.footer.rights}</p>
-          <p className="inline-flex items-center gap-1.5">
-            <svg width="1em" height="1em" viewBox="0 0 3 3" fill="currentColor" aria-hidden="true">
-              <circle cx="1.5" cy="0.5" r="0.4" />
-              <circle cx="2.5" cy="1.5" r="0.4" />
-              <circle cx="0.5" cy="2.5" r="0.4" />
-              <circle cx="1.5" cy="2.5" r="0.4" />
-              <circle cx="2.5" cy="2.5" r="0.4" />
-            </svg>
+          <a
+            href="https://happyhacking.space"
+            className="group -my-2 inline-flex min-h-11 items-center gap-2.5 rounded-lg text-white/60 hover:text-white"
+          >
+            <HhsMark className="h-9 w-[42px] shrink-0 text-black transition-transform group-hover:-rotate-6 motion-reduce:transition-none" />
+            <span aria-hidden="true" className="h-5 w-px -skew-x-[21deg] bg-current opacity-50" />
             <span>
               {t.footer.builtBy.before}
-              <a
-                href="https://happyhacking.space"
-                className="text-white/80 underline decoration-white/30 underline-offset-2 hover:text-white hover:decoration-white/70"
-              >
+              <span className="text-white/80 underline decoration-white/30 underline-offset-2 group-hover:text-white group-hover:decoration-white/70">
                 Happy Hacking Space
-              </a>
+              </span>
               {t.footer.builtBy.after}
             </span>
-          </p>
+          </a>
         </div>
       </div>
     </footer>
