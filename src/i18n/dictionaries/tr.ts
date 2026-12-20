@@ -317,7 +317,6 @@ export const tr = {
     rights: "{org}",
     staff: "Personel girişi",
     // Word order differs per language, so the organization name sits between two parts.
-    builtBy: { before: "", after: " gönüllüleri tarafından yapıldı" },
   },
   cert: {
     title: "Belge doğrulama",

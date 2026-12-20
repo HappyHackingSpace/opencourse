@@ -315,7 +315,6 @@ export const kmr: Dictionary = {
     info: "Agahî",
     rights: "{org}",
     staff: "Têketina karmendan",
-    builtBy: { before: "Ji aliyê dilxwazên ", after: " ve hatiye çêkirin" },
   },
   cert: {
     title: "Piştrastkirina belgeyê",

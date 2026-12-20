@@ -315,7 +315,6 @@ export const zza: Dictionary = {
     info: "Malumat",
     rights: "{org}",
     staff: "Dekewtışê personelî",
-    builtBy: { before: "Hetê gonullîyanê ", after: " ra viraziya" },
   },
   cert: {
     title: "Tesdîqê belgeyî",
