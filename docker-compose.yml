@@ -1,0 +1,49 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        NEXT_DEPLOYMENT_ID: ${NEXT_DEPLOYMENT_ID:-}
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      DATABASE_URL: file:/app/data/app.db
+    # Loopback only: the reverse proxy in front terminates TLS and forwards here.
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - data:/app/data
+      # Litestream's same-server copy (LITESTREAM_REPLICA_URL=file:///backup).
+      - backup:/backup
+    # The app writes only to the data volume and these two scratch mounts.
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:uid=10001,gid=10001
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+
+  # One-off: docker compose --profile tools run --rm seed
+  seed:
+    profiles: ["tools"]
+    build:
+      context: .
+      target: tools
+    # Same user as the app, so the app can write the database the seed creates.
+    user: "10001:10001"
+    env_file: .env
+    environment:
+      DATABASE_URL: file:/app/data/app.db
+      HOME: /tmp
+    volumes:
+      - data:/app/data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    command: ["pnpm", "db:seed"]
+
+# `docker compose down -v` deletes both volumes, the backup included.
+volumes:
+  data:
+  backup:

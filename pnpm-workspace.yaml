@@ -1,0 +1,8 @@
+# esbuild's install script only checks its binary, which already arrives as a platform package.
+allowBuilds:
+  esbuild: false
+# Patched transitive versions for audit advisories; drop once upstream ranges allow them.
+overrides:
+  archiver-node>minimatch: ^11.0.12
+  readdir-glob>minimatch: ^11.0.12
+  "@esbuild-kit/core-utils>esbuild": ^0.25.12
